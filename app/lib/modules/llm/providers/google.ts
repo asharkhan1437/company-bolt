@@ -27,7 +27,7 @@ export default class GoogleProvider extends BaseProvider {
 
     // Gemini 1.5 Flash: 1M context, 8K output limit, fast and cost-effective
     {
-      name: 'gemini-1.5-flash',
+      name: 'gemini-1.5-flash-latest',
       label: 'Gemini 1.5 Flash',
       provider: 'Google',
       maxTokenAllowed: 1000000,
@@ -139,8 +139,9 @@ export default class GoogleProvider extends BaseProvider {
     }
 
     const google = createGoogleGenerativeAI({
-      apiKey,
-    });
+  apiKey,
+  baseURL: 'https://generativelanguage.googleapis.com/v1beta',
+});
 
     return google(model);
   }
